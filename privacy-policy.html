@@ -1,0 +1,445 @@
+<title>Humble Privacy Policy</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-soft: #4a453e;
+    --ink-faint: #7a7469;
+    --paper: #faf8f4;
+    --paper-raised: #ffffff;
+    --line: #e6e1d8;
+    --accent: #a8562f;
+    --accent-soft: #f2e2d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #ece7de;
+      --ink-soft: #c7c0b3;
+      --ink-faint: #8b8477;
+      --paper: #17150f;
+      --paper-raised: #211e17;
+      --line: #332e24;
+      --accent: #e08a5c;
+      --accent-soft: #3a281c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #ece7de;
+    --ink-soft: #c7c0b3;
+    --ink-faint: #8b8477;
+    --paper: #17150f;
+    --paper-raised: #211e17;
+    --line: #332e24;
+    --accent: #e08a5c;
+    --accent-soft: #3a281c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Songti SC', serif;
+    line-height: 1.65;
+    padding-inline: 20px;
+    padding-block: 48px;
+  }
+
+  .page {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .masthead {
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', 'Source Serif 4', Georgia, serif;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+
+  .meta {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 18px 0 0;
+  }
+
+  nav.toc {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 44px;
+  }
+
+  nav.toc p {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 10px;
+  }
+
+  nav.toc ol {
+    columns: 2;
+    column-gap: 24px;
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: 14px;
+  }
+
+  nav.toc li { break-inside: avoid; margin-bottom: 6px; }
+  nav.toc a { color: var(--ink-soft); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  section {
+    margin-bottom: 40px;
+    scroll-margin-top: 20px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', 'Source Serif 4', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  h2 .num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  h3 {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 22px 0 10px;
+  }
+
+  p { margin: 0 0 14px; max-width: 68ch; }
+
+  ul, ol.plain {
+    margin: 0 0 14px;
+    padding-left: 1.3em;
+  }
+  li { margin-bottom: 6px; max-width: 66ch; }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: var(--paper-raised);
+    min-width: 480px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    background: var(--accent-soft);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .callout {
+    background: var(--paper-raised);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  .callout strong { color: var(--ink); }
+
+  a.inline { color: var(--accent); }
+
+  .contact-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-card .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 4px;
+  }
+
+  .contact-card .value {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .contact-card a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    nav.toc ol { columns: 1; }
+    h1 { font-size: 1.7rem; }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<div class="page">
+
+  <div class="masthead">
+    <p class="eyebrow">Humble · 隐私政策 / Privacy Policy</p>
+    <h1>How Humble handles your data</h1>
+    <p class="meta">Effective date: September 20, 2026 · Applies to the Humble iOS app (com.holiday.Humble)</p>
+    <p class="lede">Humble is a Chinese-learning app built around spaced repetition. This page explains, plainly, what we collect, why, and how you can get it deleted — matched exactly to what the app actually does, not a generic template.</p>
+  </div>
+
+  <nav class="toc" aria-label="Table of contents">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#collect">1. What we collect</a></li>
+      <li><a href="#signin">2. Signing in</a></li>
+      <li><a href="#permissions">3. Camera & microphone</a></li>
+      <li><a href="#ai">4. AI-powered search</a></li>
+      <li><a href="#thirdparty">5. Third-party services</a></li>
+      <li><a href="#storage">6. Where data lives</a></li>
+      <li><a href="#retention">7. Retention & deletion</a></li>
+      <li><a href="#rights">8. Your rights</a></li>
+      <li><a href="#children">9. Children's privacy</a></li>
+      <li><a href="#changes">10. Changes to this policy</a></li>
+      <li><a href="#contact">11. Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="collect">
+    <h2><span class="num">01</span> What we collect</h2>
+    <p>Humble collects only what it needs to run your account and track your learning progress. Here is the complete list:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Why we have it</th><th>Linked to you?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Email address or phone number</td>
+            <td>Signing in and account recovery</td>
+            <td><span class="tag">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Account ID (from Firebase Authentication)</td>
+            <td>The key every other record is stored under</td>
+            <td><span class="tag">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Study history — cards reviewed, ratings, timestamps, level progress, streaks, XP</td>
+            <td>The spaced-repetition system needs this to schedule your reviews and show your progress</td>
+            <td><span class="tag">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Display name (only if you sign in with Apple and choose to share it)</td>
+            <td>Shown back to you in your profile</td>
+            <td><span class="tag">Yes</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We do not collect advertising identifiers, location, contacts, or health data. We do not sell your data, and we do not run advertising.</p>
+  </section>
+
+  <section id="signin">
+    <h2><span class="num">02</span> Signing in</h2>
+    <p>You can create a Humble account with:</p>
+    <ul>
+      <li><strong>Email and password</strong> — handled entirely by Firebase Authentication; we never see your password in plain text.</li>
+      <li><strong>Google, Facebook, or Apple</strong> — you authenticate with that provider directly, and we receive only your account identifier, email, and (for Apple, on first sign-in only) the name you choose to share.</li>
+      <li><strong>Phone number</strong> — verified by SMS code through Firebase.</li>
+    </ul>
+    <p>If you skip sign-in, we still create an anonymous session so AI search works, but nothing is tied to a real-world identity until you create an account.</p>
+  </section>
+
+  <section id="permissions">
+    <h2><span class="num">03</span> Camera & microphone</h2>
+    <p>Two features ask for device permissions, and only when you use them:</p>
+    <ul>
+      <li><strong>Camera</strong> — used to photograph Chinese text so the app can look up the characters. We process the photo on-device; it is not uploaded or stored.</li>
+      <li><strong>Microphone & speech recognition</strong> — used for pronunciation practice and voice search. Audio is sent to Apple's on-device or cloud speech recognizer to produce text; Humble does not keep the audio itself.</li>
+    </ul>
+    <p>You can revoke either permission at any time in iOS Settings — the app degrades gracefully and the rest of Humble keeps working.</p>
+  </section>
+
+  <section id="ai">
+    <h2><span class="num">04</span> AI-powered search</h2>
+    <p>When you look up a word, your query is sent to our server (a Firebase Cloud Function), which forwards it to our AI provider and returns definitions, example sentences, or dialogue. A few specifics:</p>
+    <ul>
+      <li>Your API key and provider credentials never leave our server — the app never talks to the AI provider directly.</li>
+      <li>Responses are cached on our server, keyed by a hash of the query, so identical lookups by any user are served instantly without a repeat AI call. We do not store your query text in that cache — only the resulting answer.</li>
+      <li>Each account has a daily limit on AI lookups to keep the service sustainable for everyone.</li>
+    </ul>
+  </section>
+
+  <section id="thirdparty">
+    <h2><span class="num">05</span> Third-party services</h2>
+    <p>Humble is built on a small number of well-known services, each doing one job:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Service</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Firebase Authentication</td><td>Sign-in and account identity</td></tr>
+          <tr><td>Firebase Firestore</td><td>Storing your study progress</td></tr>
+          <tr><td>Firebase Cloud Functions</td><td>Proxying AI requests and handling account deletion</td></tr>
+          <tr><td>Google Sign-In</td><td>Optional sign-in method</td></tr>
+          <tr><td>Facebook SDK</td><td>Optional sign-in method. Facebook's SDK communicates with <code>graph.facebook.com</code> as part of that login flow.</td></tr>
+          <tr><td>Apple Sign in with Apple</td><td>Optional sign-in method</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We do not use these services for advertising or cross-app tracking. Each provider's own privacy policy governs the data you give them directly during sign-in.</p>
+  </section>
+
+  <section id="storage">
+    <h2><span class="num">06</span> Where your data lives</h2>
+    <p>Your study progress is stored in two places, and both matter for what "delete my account" actually does:</p>
+    <ul>
+      <li><strong>On your device</strong> — a local database holds your review schedule so the app works offline. This is removed the moment you delete your account or sign out of a deleted account.</li>
+      <li><strong>In Firestore (our cloud database)</strong> — a synced copy of the same progress, scoped so that only you can read or write it. This is what lets your progress follow you to a new device.</li>
+    </ul>
+  </section>
+
+  <section id="retention">
+    <h2><span class="num">07</span> Retention & deletion</h2>
+    <p>You can delete your account at any time from <strong>Settings → Delete Account</strong> inside the app. When you do:</p>
+    <div class="callout">
+      <strong>Deleting your account removes your data, not just your login.</strong> We delete your account document and every subcollection under it — review history, session logs, study statistics, and card schedules — from our cloud database, then delete the sign-in credential itself. Both steps happen immediately; there is no 30-day grace period or backup we hold onto afterward.
+    </div>
+    <p>If your session has been inactive for a while, iOS may ask you to sign in again before the deletion can complete — this is a security check from Apple/Google/Facebook, not an attempt to slow you down.</p>
+  </section>
+
+  <section id="rights">
+    <h2><span class="num">08</span> Your rights</h2>
+    <p>Wherever you are, you can ask us to:</p>
+    <ul>
+      <li>Tell you what data we hold about your account</li>
+      <li>Correct inaccurate data</li>
+      <li>Delete your account and all associated data (or do it yourself in-app, instantly)</li>
+      <li>Export a copy of your study progress</li>
+    </ul>
+    <p>Reach out using the contact details below and we'll respond within a reasonable time, generally within 30 days.</p>
+  </section>
+
+  <section id="children">
+    <h2><span class="num">09</span> Children's privacy</h2>
+    <p>Humble is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has created an account, contact us and we will delete it.</p>
+  </section>
+
+  <section id="changes">
+    <h2><span class="num">10</span> Changes to this policy</h2>
+    <p>If we change how Humble handles your data in a way that matters, we'll update the effective date at the top of this page and, for material changes, notify you inside the app.</p>
+  </section>
+
+  <section id="contact">
+    <h2><span class="num">11</span> Contact</h2>
+    <p>Humble is developed by an independent developer. For privacy questions, data requests, or account deletion issues:</p>
+    <div class="contact-card">
+      <div>
+        <p class="label">Email</p>
+        <p class="value"><a href="mailto:holiday.x429@gmail.com">holiday.x429@gmail.com</a></p>
+      </div>
+      <div>
+        <p class="label">Response time</p>
+        <p class="value" style="font-weight:500; font-size:0.95rem;">Within 30 days</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Humble — Learn Chinese by Typing</span>
+    <span>Bundle ID: com.holiday.Humble</span>
+  </footer>
+
+</div>
