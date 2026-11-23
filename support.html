@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Help, FAQ and contact details for Humble, the Chinese-learning app.">
+<title>Humble Support</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-soft: #4a453e;
+    --ink-faint: #7a7469;
+    --paper: #faf8f4;
+    --paper-raised: #ffffff;
+    --line: #e6e1d8;
+    --accent: #a8562f;
+    --accent-soft: #f2e2d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #ece7de;
+      --ink-soft: #c7c0b3;
+      --ink-faint: #8b8477;
+      --paper: #17150f;
+      --paper-raised: #211e17;
+      --line: #332e24;
+      --accent: #e08a5c;
+      --accent-soft: #3a281c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #ece7de;
+    --ink-soft: #c7c0b3;
+    --ink-faint: #8b8477;
+    --paper: #17150f;
+    --paper-raised: #211e17;
+    --line: #332e24;
+    --accent: #e08a5c;
+    --accent-soft: #3a281c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Songti SC', serif;
+    line-height: 1.65;
+    padding-inline: 20px;
+    padding-block: 48px;
+  }
+
+  .page {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .masthead {
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', 'Source Serif 4', Georgia, serif;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+
+  .meta {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 18px 0 0;
+  }
+
+  nav.toc {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 44px;
+  }
+
+  nav.toc p {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 10px;
+  }
+
+  nav.toc ol {
+    columns: 2;
+    column-gap: 24px;
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: 14px;
+  }
+
+  nav.toc li { break-inside: avoid; margin-bottom: 6px; }
+  nav.toc a { color: var(--ink-soft); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  section {
+    margin-bottom: 40px;
+    scroll-margin-top: 20px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', 'Source Serif 4', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  h2 .num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  h3 {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 22px 0 10px;
+  }
+
+  p { margin: 0 0 14px; max-width: 68ch; }
+
+  ul, ol.plain {
+    margin: 0 0 14px;
+    padding-left: 1.3em;
+  }
+  li { margin-bottom: 6px; max-width: 66ch; }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: var(--paper-raised);
+    min-width: 480px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    background: var(--accent-soft);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .callout {
+    background: var(--paper-raised);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  .callout strong { color: var(--ink); }
+
+  a.inline { color: var(--accent); }
+
+  .contact-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-card .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 4px;
+  }
+
+  .contact-card .value {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .contact-card a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    nav.toc ol { columns: 1; }
+    h1 { font-size: 1.7rem; }
+  }
+
+  /* The contents list already carries its numbers in the text; drop the list's own. */
+  nav.toc ol { list-style: none; padding-left: 0; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <p class="eyebrow">Humble · 帮助与支持 / Support</p>
+    <h1>Help with Humble</h1>
+    <p class="meta">Last updated: November 23, 2026 · Humble for iPhone (iOS 17.6 or later)</p>
+    <p class="lede">Something not working, confusing, or just wrong? Here is how to reach us, and answers to the questions we hear most.</p>
+  </div>
+
+  <nav class="toc" aria-label="Table of contents">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#contact">1. Contact us</a></li>
+      <li><a href="#feedback">2. Sending feedback from the app</a></li>
+      <li><a href="#faq">3. Common questions</a></li>
+      <li><a href="#delete">4. Deleting your account</a></li>
+      <li><a href="#legal">5. Policies</a></li>
+    </ol>
+  </nav>
+
+  <section id="contact">
+    <h2><span class="num">01</span> Contact us</h2>
+    <p>Humble is made by an independent developer, and every message is read by a person. Email is the best way to reach us:</p>
+    <div class="contact-card">
+      <div>
+        <p class="label">Email</p>
+        <p class="value"><a href="mailto:humble.learnchinese@gmail.com">humble.learnchinese@gmail.com</a></p>
+      </div>
+      <div>
+        <p class="label">Reply time</p>
+        <p class="value" style="font-weight:500; font-size:0.95rem;">As soon as we can — usually within a few days</p>
+      </div>
+    </div>
+    <p>Requests about your personal data and account deletion are answered within 30 days, as set out in the <a class="inline" href="privacy-policy.html">Privacy Policy</a>.</p>
+  </section>
+
+  <section id="feedback">
+    <h2><span class="num">02</span> Sending feedback from the app</h2>
+    <p>The quickest way to report a problem is <strong>Settings → Send Feedback</strong>. It opens an email to us with room for your own words, and adds a few technical details underneath so we can reproduce what you saw:</p>
+    <ul>
+      <li>app version and build, and the lesson content version;</li>
+      <li>the lesson Humble would open next, and where your course starts;</li>
+      <li>your iPhone model, iOS version and app language.</li>
+    </ul>
+    <p>It does <strong>not</strong> include your name, email address, phone number or account ID. You can read and edit everything before you send it. If Mail is not set up on your phone, the app shows our address and copies those details so you can paste them into any email app.</p>
+  </section>
+
+  <section id="faq">
+    <h2><span class="num">03</span> Common questions</h2>
+
+    <h3>Do I need an account?</h3>
+    <p>No — you can start learning straight away. An account is free, and it is what saves your progress and syncs it across your devices. The pinyin lessons and the part of the course where you begin are open to everyone; to continue beyond that, or to use AI explanations, you sign in. You can do that any time from your profile picture on the Me tab, or from <strong>Settings → Sign In</strong>.</p>
+
+    <h3>I learned some lessons before signing in. Will they be kept?</h3>
+    <p>Yes. When you sign in, the progress already on your phone is merged with your account rather than replaced, and anything your account already had is brought back. If you signed in and something looks missing, give it a minute with a working connection, then reopen the app. If it is still wrong, email us with what you expected to see.</p>
+
+    <h3>I switched phones — how do I get my progress back?</h3>
+    <p>Install Humble, then sign in with the same account you used before (the same method, too — signing in with a different email or provider may create a separate account). Your lessons, review schedule and course start are restored. Progress made while signed out on a device cannot be recovered from the cloud.</p>
+
+    <h3>Can two people share one iPhone with separate accounts?</h3>
+    <p>We would not recommend it yet. Humble keeps your review schedule on the phone itself so it works offline, and signing a second account in on the same phone can carry the first person's progress across. If you share a device, sign out and use Humble without an account, or wait for a future update — we are working on keeping separate accounts properly apart on one device.</p>
+
+    <h3>I'm being asked to sign in to continue a lesson. Why?</h3>
+    <p>Humble is free to start without an account, but your progress can only be saved and synced once you have one. Signing in takes a moment and the progress you have made so far comes with you.</p>
+
+    <h3>How do I change where my course starts?</h3>
+    <p>Go to <strong>Settings → Starting Level</strong>. Changing it never deletes anything you have done — it only changes which lesson is suggested next.</p>
+
+    <h3>The AI explanation looks wrong. What should I do?</h3>
+    <p>AI entries are generated automatically, are not reviewed by a person before you see them, and can contain mistakes — please check anything important against a teacher or a dictionary. If you spot an entry that is wrong or inappropriate, send it through <strong>Settings → Send Feedback</strong> with the word you looked up. The offline dictionary is separate and is not AI-generated. Each account also has a daily limit on AI lookups; it resets each day.</p>
+
+    <h3>How do I turn study reminders on, off, or change the time?</h3>
+    <p>Use <strong>Settings → Reminder Time</strong> in Humble. If reminders never arrive, check that notifications are allowed for Humble in the iPhone's own <strong>Settings → Notifications → Humble</strong>.</p>
+
+    <h3>Humble asked for the camera or microphone. Do I have to allow it?</h3>
+    <p>No. The camera is only used to read Chinese text from a photo, and the microphone only for pronunciation practice and voice search. Everything else works without them. You can change either permission at any time in the iPhone's <strong>Settings → Humble</strong>.</p>
+
+    <h3>The app is slow or showing old information.</h3>
+    <p>Try <strong>Settings → Clear Cache</strong>, then close and reopen Humble. It clears your search history and cached lookups and downloads — it does <strong>not</strong> delete your lessons, review schedule or progress.</p>
+
+    <h3>Does Humble work on iPad or Android?</h3>
+    <p>Humble is currently made for iPhone only, and needs iOS 17.6 or later. There is no Android version.</p>
+  </section>
+
+  <section id="delete">
+    <h2><span class="num">04</span> Deleting your account</h2>
+    <p>You can delete your account yourself, any time, from <strong>Settings → Delete Account</strong>.</p>
+    <div class="callout">
+      <strong>This permanently removes your account and your data</strong> — your review history, session logs, statistics and card schedules in our cloud database, your profile picture, and your sign-in itself. It cannot be undone. Progress stored only on your phone is removed too.
+    </div>
+    <ul>
+      <li>If you were signed in a while ago, iOS or your sign-in provider may ask you to confirm it is you before the deletion can complete. That is a security check, not an obstacle — sign in again when asked.</li>
+      <li>If you can no longer open the app or sign in, email us from the address linked to the account and we will delete it for you.</li>
+      <li>Deleting the app from your phone does <strong>not</strong> delete your account or your cloud data.</li>
+    </ul>
+    <p>The full details are in the <a class="inline" href="privacy-policy.html#retention">Privacy Policy</a>.</p>
+  </section>
+
+  <section id="legal">
+    <h2><span class="num">05</span> Policies</h2>
+    <ul>
+      <li><a class="inline" href="privacy-policy.html">Privacy Policy</a> — what we collect and how to have it deleted</li>
+      <li><a class="inline" href="terms-of-service.html">Terms of Use</a> — the rules for using Humble, including how to treat AI-generated content</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Humble — Learn Chinese by Typing</span>
+    <span><a class="inline" href="privacy-policy.html">Privacy</a> · <a class="inline" href="terms-of-service.html">Terms</a> · <a class="inline" href="support.html">Support</a></span>
+  </footer>
+
+</div>
+
+</body>
+</html>

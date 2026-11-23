@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The rules for using Humble, the Chinese-learning app, including how to treat AI-generated content.">
+<title>Humble Terms of Use</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-soft: #4a453e;
+    --ink-faint: #7a7469;
+    --paper: #faf8f4;
+    --paper-raised: #ffffff;
+    --line: #e6e1d8;
+    --accent: #a8562f;
+    --accent-soft: #f2e2d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #ece7de;
+      --ink-soft: #c7c0b3;
+      --ink-faint: #8b8477;
+      --paper: #17150f;
+      --paper-raised: #211e17;
+      --line: #332e24;
+      --accent: #e08a5c;
+      --accent-soft: #3a281c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #ece7de;
+    --ink-soft: #c7c0b3;
+    --ink-faint: #8b8477;
+    --paper: #17150f;
+    --paper-raised: #211e17;
+    --line: #332e24;
+    --accent: #e08a5c;
+    --accent-soft: #3a281c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Songti SC', serif;
+    line-height: 1.65;
+    padding-inline: 20px;
+    padding-block: 48px;
+  }
+
+  .page {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .masthead {
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', 'Source Serif 4', Georgia, serif;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+
+  .meta {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 18px 0 0;
+  }
+
+  nav.toc {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 44px;
+  }
+
+  nav.toc p {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 10px;
+  }
+
+  nav.toc ol {
+    columns: 2;
+    column-gap: 24px;
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: 14px;
+  }
+
+  nav.toc li { break-inside: avoid; margin-bottom: 6px; }
+  nav.toc a { color: var(--ink-soft); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  section {
+    margin-bottom: 40px;
+    scroll-margin-top: 20px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', 'Source Serif 4', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  h2 .num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  h3 {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 22px 0 10px;
+  }
+
+  p { margin: 0 0 14px; max-width: 68ch; }
+
+  ul, ol.plain {
+    margin: 0 0 14px;
+    padding-left: 1.3em;
+  }
+  li { margin-bottom: 6px; max-width: 66ch; }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: var(--paper-raised);
+    min-width: 480px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    background: var(--accent-soft);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .callout {
+    background: var(--paper-raised);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  .callout strong { color: var(--ink); }
+
+  a.inline { color: var(--accent); }
+
+  .contact-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-card .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 4px;
+  }
+
+  .contact-card .value {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .contact-card a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    nav.toc ol { columns: 1; }
+    h1 { font-size: 1.7rem; }
+  }
+
+  /* The contents list already carries its numbers in the text; drop the list's own. */
+  nav.toc ol { list-style: none; padding-left: 0; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <p class="eyebrow">Humble · 使用条款 / Terms of Use</p>
+    <h1>The rules for using Humble</h1>
+    <p class="meta">Effective date: November 23, 2026 · Applies to the Humble iOS app (com.holiday.Humble)</p>
+    <p class="lede">Humble is a Chinese-learning app. These terms are the agreement between you and the developer about using it. They are written to match what the app actually does — in particular, what the AI features can and cannot be trusted with.</p>
+  </div>
+
+  <nav class="toc" aria-label="Table of contents">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#about">1. About these terms</a></li>
+      <li><a href="#eligibility">2. Who can use Humble</a></li>
+      <li><a href="#accounts">3. Accounts</a></li>
+      <li><a href="#use">4. Using Humble</a></li>
+      <li><a href="#ai">5. AI-generated content</a></li>
+      <li><a href="#content">6. Your profile and content</a></li>
+      <li><a href="#paid">7. Free and paid features</a></li>
+      <li><a href="#ownership">8. Ownership and third-party content</a></li>
+      <li><a href="#disclaimers">9. Disclaimers</a></li>
+      <li><a href="#liability">10. Limits of liability</a></li>
+      <li><a href="#ending">11. Ending your use</a></li>
+      <li><a href="#apple">12. Apple App Store terms</a></li>
+      <li><a href="#law">13. Governing law</a></li>
+      <li><a href="#changes">14. Changes to these terms</a></li>
+      <li><a href="#contact">15. Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="about">
+    <h2><span class="num">01</span> About these terms</h2>
+    <p>By downloading or using Humble you agree to these terms. If you do not agree, please do not use the app. Humble is developed and operated by an independent developer ("we", "us"). How we handle your data is described separately in the <a class="inline" href="privacy-policy.html">Privacy Policy</a>; it forms part of this agreement.</p>
+  </section>
+
+  <section id="eligibility">
+    <h2><span class="num">02</span> Who can use Humble</h2>
+    <p>Humble is not directed at children under 13, and you must be at least 13 to use it. If your country sets a higher age for consenting to the processing of personal data, you must meet that age, or have a parent or guardian agree on your behalf.</p>
+  </section>
+
+  <section id="accounts">
+    <h2><span class="num">03</span> Accounts</h2>
+    <p>You can start learning without an account. Humble keeps your progress on your device, and every installation also holds an anonymous session so that some features can be reached. That session is not an identity and is not tied to you personally.</p>
+    <p>A free account is what lets your progress be saved and synced across devices. Some features — for example syncing progress and AI explanations — require one, and which parts of the course are available without an account may change over time.</p>
+    <ul>
+      <li>Give accurate information, and keep your sign-in details to yourself. You are responsible for what happens under your account.</li>
+      <li>Tell us promptly if you think someone else has used your account.</li>
+      <li><strong>You can delete your account at any time</strong> from <strong>Settings → Delete Account</strong>. This permanently removes your account and the data stored under it, as described in the Privacy Policy. It cannot be undone.</li>
+    </ul>
+  </section>
+
+  <section id="use">
+    <h2><span class="num">04</span> Using Humble</h2>
+    <p>We give you a personal, non-exclusive, non-transferable licence to use Humble for your own learning. In return, please do not:</p>
+    <ul>
+      <li>copy, scrape, resell or redistribute the app's lessons, audio, data or other content, or use them to build a competing product;</li>
+      <li>reverse engineer, decompile or tamper with the app or our servers, or try to get around its limits, quotas or protections;</li>
+      <li>use automated tools to send requests to our services, or interfere with other learners' use of them;</li>
+      <li>use Humble — including its AI features — to harass others, or to produce or share anything unlawful, harmful or abusive;</li>
+      <li>use someone else's account, or pretend to be someone you are not.</li>
+    </ul>
+    <p>We may limit or suspend access if these rules are broken or if the service is being put at risk.</p>
+  </section>
+
+  <section id="ai">
+    <h2><span class="num">05</span> AI-generated content</h2>
+    <p>Humble's enhanced dictionary lookup — definitions, example sentences, usage notes, and short example dialogues — is generated by a third-party AI model (DeepSeek), reached through our server. We want you to know exactly what that means.</p>
+    <h3>How it is kept narrow</h3>
+    <ul>
+      <li>It is <strong>not a chat</strong>. You cannot hold a conversation with it or give it free-form instructions. The app sends a word and a few fixed options, and the instructions that tell the model what to produce are set on our server, not in the app.</li>
+      <li>It answers in a fixed dictionary-entry format, with limits on how much text can be sent.</li>
+      <li>Each account has a daily limit on AI lookups.</li>
+    </ul>
+    <h3>What it cannot promise</h3>
+    <div class="callout">
+      <strong>AI output can be wrong.</strong> Pinyin, meanings, example sentences, usage notes and etymology may contain mistakes, and an example may occasionally be awkward or unsuitable. AI entries are produced automatically and are <strong>not reviewed by a person before you see them</strong>. We do not guarantee that they are accurate, complete or suitable for any particular purpose.
+    </div>
+    <ul>
+      <li>Treat AI entries as a study aid and check anything that matters against a teacher, a dictionary or a native speaker. Do not rely on them for exams, formal writing, or legal, medical or other professional translation.</li>
+      <li>The local dictionary that works offline is separate from the AI features and is not AI-generated.</li>
+      <li>If you find an entry that is wrong or inappropriate, tell us through <strong>Settings → Send Feedback</strong> or by email. We read the reports we receive and correct or remove what we can.</li>
+    </ul>
+  </section>
+
+  <section id="content">
+    <h2><span class="num">06</span> Your profile and content</h2>
+    <p>You may add a display name, a short bio, a location and a profile picture. You keep ownership of what you provide, and you give us permission to store it and to show it back to you, as needed to run the app. You are responsible for what you provide: it must be yours to share and must not be unlawful, hateful or misleading. We may remove content that breaks these terms.</p>
+  </section>
+
+  <section id="paid">
+    <h2><span class="num">07</span> Free and paid features</h2>
+    <p>Humble is currently free to download and use. We may introduce optional paid features or subscriptions in future. If we do, the price and terms will be shown clearly before you pay, purchases will go through your Apple ID and Apple's own terms for purchases will apply, and we will not charge you for anything without that notice.</p>
+  </section>
+
+  <section id="ownership">
+    <h2><span class="num">08</span> Ownership and third-party content</h2>
+    <p>Humble, its lessons, design, code and original content belong to us or our licensors and are protected by copyright and other laws. These terms give you the right to use the app, not to own any part of it.</p>
+    <p>Some content comes from third parties and stays under its own licence — for example the offline dictionary is built on the open CC-CEDICT dictionary data. Humble's lessons are organised to follow the published HSK syllabus; <strong>Humble is not affiliated with, endorsed by or sponsored by the organisations that administer the HSK exam</strong>, and using it does not guarantee any exam result.</p>
+  </section>
+
+  <section id="disclaimers">
+    <h2><span class="num">09</span> Disclaimers</h2>
+    <p>Humble is an educational tool provided <strong>"as is" and "as available"</strong>. We work to keep it accurate and reliable, but we do not promise that it will be uninterrupted or error-free, that lessons or AI content will be free of mistakes, or that you will reach any particular level of Chinese. Features may change, and the service may occasionally be unavailable. Nothing in these terms limits rights you have under consumer protection law that cannot be waived.</p>
+  </section>
+
+  <section id="liability">
+    <h2><span class="num">10</span> Limits of liability</h2>
+    <p>To the extent the law allows, we are not liable for indirect or consequential losses, lost data or lost progress, or for loss arising from relying on AI-generated content. Where liability cannot be excluded, our total liability to you for claims arising from the app is limited to the amount you paid us for it in the 12 months before the claim — which, while Humble is free, is nothing. Nothing here excludes liability that cannot lawfully be excluded, such as for fraud or for death or personal injury caused by negligence.</p>
+  </section>
+
+  <section id="ending">
+    <h2><span class="num">11</span> Ending your use</h2>
+    <p>You can stop using Humble at any time, and delete your account in the app. We may suspend or end your access if you break these terms or if we have to stop offering the service. Sections that by their nature should continue to apply — ownership, disclaimers and limits of liability — do so after you stop.</p>
+  </section>
+
+  <section id="apple">
+    <h2><span class="num">12</span> Apple App Store terms</h2>
+    <p>Humble is distributed through Apple's App Store. Unless we say otherwise, Apple's standard licensed-application terms also apply; where they differ from these terms about Apple's role, they take priority. In any case:</p>
+    <ul>
+      <li>These terms are between you and us, not Apple. We, not Apple, are responsible for Humble and its content.</li>
+      <li>Your licence is limited to use on Apple-branded devices you own or control, as the App Store terms allow.</li>
+      <li>We, not Apple, are responsible for support and maintenance. Apple has no obligation to provide any.</li>
+      <li>If Humble fails to meet a warranty that applies to it, you may tell Apple, who will refund the purchase price if there was one. Apple has no other warranty obligation for the app.</li>
+      <li>We, not Apple, are responsible for any claims about the app, including product liability, legal or regulatory compliance, and consumer protection; and for investigating and handling any claim that the app infringes someone's intellectual property.</li>
+      <li>You confirm that you are not in a country subject to a U.S. government embargo or designated as a "terrorist-supporting" country, and are not on any U.S. government list of prohibited or restricted parties.</li>
+      <li>You must follow any third-party terms that apply when you use the app, such as your mobile carrier's.</li>
+      <li>Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you.</li>
+    </ul>
+  </section>
+
+  <section id="law">
+    <h2><span class="num">13</span> Governing law</h2>
+    <p>These terms are governed by the laws of the place where the developer is based, without regard to its conflict-of-law rules. This does not take away any mandatory consumer-protection rights you have under the law of the country where you live.</p>
+  </section>
+
+  <section id="changes">
+    <h2><span class="num">14</span> Changes to these terms</h2>
+    <p>We may update these terms as Humble changes. We will update the effective date above and, for material changes, tell you in the app. If you keep using Humble after a change takes effect, you accept the updated terms.</p>
+  </section>
+
+  <section id="contact">
+    <h2><span class="num">15</span> Contact</h2>
+    <p>Questions about these terms, or reports about content in the app:</p>
+    <div class="contact-card">
+      <div>
+        <p class="label">Email</p>
+        <p class="value"><a href="mailto:humble.learnchinese@gmail.com">humble.learnchinese@gmail.com</a></p>
+      </div>
+      <div>
+        <p class="label">Help &amp; FAQ</p>
+        <p class="value" style="font-weight:500; font-size:0.95rem;"><a href="support.html">Support page</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Humble — Learn Chinese by Typing</span>
+    <span><a class="inline" href="privacy-policy.html">Privacy</a> · <a class="inline" href="terms-of-service.html">Terms</a> · <a class="inline" href="support.html">Support</a></span>
+  </footer>
+
+</div>
+
+</body>
+</html>

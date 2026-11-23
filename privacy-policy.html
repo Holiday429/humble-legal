@@ -1,3 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Humble, the Chinese-learning app, handles your data.">
 <title>Humble Privacy Policy</title>
 <style>
   :root {
@@ -264,17 +270,20 @@
     nav.toc ol { columns: 1; }
     h1 { font-size: 1.7rem; }
   }
-</style>
 
+  /* The contents list already carries its numbers in the text; drop the list's own. */
+  nav.toc ol { list-style: none; padding-left: 0; }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+</head>
+<body>
 <div class="page">
 
   <div class="masthead">
     <p class="eyebrow">Humble · 隐私政策 / Privacy Policy</p>
     <h1>How Humble handles your data</h1>
-    <p class="meta">Effective date: September 20, 2026 · Applies to the Humble iOS app (com.holiday.Humble)</p>
+    <p class="meta">Effective date: November 23, 2026 · Applies to the Humble iOS app (com.holiday.Humble)</p>
     <p class="lede">Humble is a Chinese-learning app built around spaced repetition. This page explains, plainly, what we collect, why, and how you can get it deleted — matched exactly to what the app actually does, not a generic template.</p>
   </div>
 
@@ -315,19 +324,39 @@
             <td><span class="tag">Yes</span></td>
           </tr>
           <tr>
-            <td>Study history — cards reviewed, ratings, timestamps, level progress, streaks, XP</td>
+            <td>Study history — cards reviewed, ratings, timestamps, which lessons you have finished, where your course starts, the words on your study list, streaks, XP</td>
             <td>The spaced-repetition system needs this to schedule your reviews and show your progress</td>
             <td><span class="tag">Yes</span></td>
           </tr>
           <tr>
-            <td>Display name (only if you sign in with Apple and choose to share it)</td>
+            <td>Display name (only if you use Sign in with Apple and choose to share it)</td>
             <td>Shown back to you in your profile</td>
+            <td><span class="tag">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Profile details you choose to add — bio, location, languages, profile picture</td>
+            <td>Shown on your own profile, to you only. Humble does not show your profile details to other learners</td>
+            <td><span class="tag">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Words you look up with AI search</td>
+            <td>Stored per day against your account so a repeat of the same lookup does not cost you another of your daily allowance</td>
+            <td><span class="tag">Yes</span></td>
+          </tr>
+          <tr>
+            <td>A short, fixed list of usage events (Google Analytics for Firebase) — finishing an onboarding step, a study session starting and ending, finishing or abandoning a lesson, a review session finishing, a new word being introduced, playing a game, making an AI lookup. Not every screen you open, and never the content of what you studied or searched for</td>
+            <td>Understanding which parts of the app are used, so development effort goes to the right places. You can switch this off: <strong>Settings → Data Analytics</strong></td>
+            <td><span class="tag">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Crash and error reports — the state of the app when it crashed, device model, iOS version (Firebase Crashlytics)</td>
+            <td>Finding and fixing crashes. These reports carry no study content and no profile details</td>
             <td><span class="tag">Yes</span></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p>We do not collect advertising identifiers, location, contacts, or health data. We do not sell your data, and we do not run advertising.</p>
+    <p>We do not collect advertising identifiers, location, contacts, or health data. We do not sell your data, and we do not run advertising. None of the above is used to track you across other companies' apps or websites.</p>
   </section>
 
   <section id="signin">
@@ -335,10 +364,10 @@
     <p>You can create a Humble account with:</p>
     <ul>
       <li><strong>Email and password</strong> — handled entirely by Firebase Authentication; we never see your password in plain text.</li>
-      <li><strong>Google, Facebook, or Apple</strong> — you authenticate with that provider directly, and we receive only your account identifier, email, and (for Apple, on first sign-in only) the name you choose to share.</li>
+      <li><strong>Sign in with Apple, Google, or Facebook</strong> — you authenticate with that provider directly, and we receive only your account identifier, your email (with Sign in with Apple, this can be Apple's private relay address if you choose to hide yours), and — with Sign in with Apple, on first sign-in only — the name you choose to share.</li>
       <li><strong>Phone number</strong> — verified by SMS code through Firebase.</li>
     </ul>
-    <p>If you skip sign-in, we still create an anonymous session so AI search works, but nothing is tied to a real-world identity until you create an account.</p>
+    <p>If you skip sign-in, we still create an anonymous session so the app can reach our servers, but nothing is tied to a real-world identity until you create an account. AI search is available only when you are signed in with an account.</p>
   </section>
 
   <section id="permissions">
@@ -353,11 +382,12 @@
 
   <section id="ai">
     <h2><span class="num">04</span> AI-powered search</h2>
-    <p>When you look up a word, your query is sent to our server (a Firebase Cloud Function), which forwards it to our AI provider and returns definitions, example sentences, or dialogue. A few specifics:</p>
+    <p>When you look up a word, your query is sent to our server (a Firebase Cloud Function), which forwards it to our AI provider — <strong>DeepSeek</strong>, whose servers are in mainland China — and returns definitions, example sentences, or dialogue. A few specifics:</p>
     <ul>
       <li>Your API key and provider credentials never leave our server — the app never talks to the AI provider directly.</li>
-      <li>Responses are cached on our server, keyed by a hash of the query, so identical lookups by any user are served instantly without a repeat AI call. We do not store your query text in that cache — only the resulting answer.</li>
-      <li>Each account has a daily limit on AI lookups to keep the service sustainable for everyone.</li>
+      <li>Responses are cached on our server, keyed by a hash of the query, so identical lookups by any user are served instantly without a repeat AI call. That shared cache holds the answer only — it is not attached to any account.</li>
+      <li>Each account has a daily limit on AI lookups to keep the service sustainable for everyone. To count that limit — and so looking up the same word twice in one day only costs you one lookup — we do keep a per-day record under your account of the words you looked up. It is deleted along with everything else when you delete your account.</li>
+      <li>What we send the provider is the word or phrase being looked up, nothing more: no account identifier, no email, no study history.</li>
     </ul>
   </section>
 
@@ -371,23 +401,31 @@
         </thead>
         <tbody>
           <tr><td>Firebase Authentication</td><td>Sign-in and account identity</td></tr>
-          <tr><td>Firebase Firestore</td><td>Storing your study progress</td></tr>
+          <tr><td>Firebase Firestore</td><td>Storing your study progress and profile details</td></tr>
+          <tr><td>Firebase Storage</td><td>Storing your profile picture</td></tr>
           <tr><td>Firebase Cloud Functions</td><td>Proxying AI requests and handling account deletion</td></tr>
+          <tr><td>Google Analytics for Firebase</td><td>Usage events, so we can see which features get used. Switchable off in Settings → Data Analytics</td></tr>
+          <tr><td>Firebase Crashlytics</td><td>Crash reports</td></tr>
+          <tr><td>DeepSeek</td><td>The AI model behind dictionary explanations and example sentences. Receives the word being looked up; servers in mainland China</td></tr>
+          <tr><td>Sign in with Apple</td><td>Optional sign-in method</td></tr>
           <tr><td>Google Sign-In</td><td>Optional sign-in method</td></tr>
           <tr><td>Facebook SDK</td><td>Optional sign-in method. Facebook's SDK communicates with <code>graph.facebook.com</code> as part of that login flow.</td></tr>
-          <tr><td>Apple Sign in with Apple</td><td>Optional sign-in method</td></tr>
         </tbody>
       </table>
     </div>
     <p>We do not use these services for advertising or cross-app tracking. Each provider's own privacy policy governs the data you give them directly during sign-in.</p>
+    <p>Humble's own servers (Firebase) are hosted in the United States, and AI lookups reach DeepSeek in mainland China. If you use the app from elsewhere, your data crosses borders to those two places and nowhere else.</p>
   </section>
 
   <section id="storage">
     <h2><span class="num">06</span> Where your data lives</h2>
-    <p>Your study progress is stored in two places, and both matter for what "delete my account" actually does:</p>
+    <p>Your data is stored in a few places, and each one matters for what "delete my account" actually does:</p>
     <ul>
       <li><strong>On your device</strong> — a local database holds your review schedule so the app works offline. This is removed the moment you delete your account or sign out of a deleted account.</li>
       <li><strong>In Firestore (our cloud database)</strong> — a synced copy of the same progress, scoped so that only you can read or write it. This is what lets your progress follow you to a new device.</li>
+      <li><strong>In Firebase Storage</strong> — your profile picture, if you add one. It is used to show you your own profile; Humble does not show it to other learners.</li>
+      <li><strong>In our AI usage records</strong> — the per-day count of your AI lookups and the words they were for, kept under your account id so the daily allowance can be enforced.</li>
+      <li><strong>In Google's analytics and crash-reporting systems</strong> — usage events and crash reports, held under Google's own retention schedule rather than ours. Analytics stops the moment you switch off <strong>Settings → Data Analytics</strong>.</li>
     </ul>
   </section>
 
@@ -395,9 +433,10 @@
     <h2><span class="num">07</span> Retention & deletion</h2>
     <p>You can delete your account at any time from <strong>Settings → Delete Account</strong> inside the app. When you do:</p>
     <div class="callout">
-      <strong>Deleting your account removes your data, not just your login.</strong> We delete your account document and every subcollection under it — review history, session logs, study statistics, and card schedules — from our cloud database, then delete the sign-in credential itself. Both steps happen immediately; there is no 30-day grace period or backup we hold onto afterward.
+      <strong>Deleting your account removes your data, not just your login.</strong> We delete your account document and every subcollection under it — review history, session logs, study statistics, and card schedules — from our cloud database, delete your AI usage records and the words they held, delete your profile picture from cloud storage, then delete the sign-in credential itself. Every step happens immediately; there is no 30-day grace period or backup we hold onto afterward.
     </div>
     <p>If your session has been inactive for a while, iOS may ask you to sign in again before the deletion can complete — this is a security check from Apple/Google/Facebook, not an attempt to slow you down.</p>
+    <p>Two things are worth being straight about. Analytics and crash reports already sent to Google are held in Google's systems, not ours, and expire on Google's schedule — we cannot reach in and delete an individual account's events. And the shared AI answer cache keeps answers, which belong to no account and identify nobody, so there is nothing of yours in it to remove.</p>
   </section>
 
   <section id="rights">
@@ -428,7 +467,7 @@
     <div class="contact-card">
       <div>
         <p class="label">Email</p>
-        <p class="value"><a href="mailto:holiday.x429@gmail.com">holiday.x429@gmail.com</a></p>
+        <p class="value"><a href="mailto:humble.learnchinese@gmail.com">humble.learnchinese@gmail.com</a></p>
       </div>
       <div>
         <p class="label">Response time</p>
@@ -439,7 +478,9 @@
 
   <footer>
     <span>Humble — Learn Chinese by Typing</span>
-    <span>Bundle ID: com.holiday.Humble</span>
+    <span><a class="inline" href="privacy-policy.html">Privacy</a> · <a class="inline" href="terms-of-service.html">Terms</a> · <a class="inline" href="support.html">Support</a></span>
   </footer>
 
 </div>
+</body>
+</html>
