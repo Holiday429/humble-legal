@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble — learn Chinese one real sentence at a time</title>
+<meta name="description" content="A Chinese course for iPhone built on real conversations. Over 300 lessons from your first word, swipe flashcards, four word games, a dictionary with camera and AI, and a dashboard that keeps you on track.">
+
+<!-- SITE_URL: when the custom domain is live, replace https://holiday429.github.io/humble-legal/ in the three tags below. -->
+<link rel="canonical" href="https://holiday429.github.io/humble-legal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Humble">
+<meta property="og:url" content="https://holiday429.github.io/humble-legal/">
+<meta property="og:title" content="Humble — one lesson, one sentence you'll really use">
+<meta property="og:description" content="A Chinese course for iPhone built on real conversations. Over 300 lessons, starting from your very first word.">
+<meta property="og:image" content="https://holiday429.github.io/humble-legal/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#ECE9E2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1D1A" media="(prefers-color-scheme: dark)">
+
+<link rel="preload" href="assets/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito-var.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/phone.css">
+<link rel="stylesheet" href="assets/css/demos/lesson.css">
+<link rel="stylesheet" href="assets/css/demos/flashcard.css">
+<link rel="stylesheet" href="assets/css/demos/games.css">
+<link rel="stylesheet" href="assets/css/demos/search.css">
+<link rel="stylesheet" href="assets/css/demos/dashboard.css">
+
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img class="app-icon" src="assets/img/app-icon.png" alt="" width="40" height="40">
+      <span>Humble</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#course" data-i18n="nav.course">Course</a>
+      <a href="#games" data-i18n="nav.games">Games</a>
+      <a href="#search" data-i18n="nav.search">Dictionary</a>
+      <a href="#progress" data-i18n="nav.dashboard">Progress</a>
+      <a href="support.html" data-i18n="nav.support">Support</a>
+    </nav>
+    <button class="lang-toggle" type="button" id="lang-toggle">中文</button>
+    <a class="btn btn--quiet" data-cta="small" href="#get">Tell me when it's out</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Hero: a real lesson, playable ─────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title" data-i18n="hero.title">One lesson. One sentence you'll really use.</h1>
+        <p class="lede" data-i18n="hero.lede">Humble is a Chinese course for iPhone built on real conversations. Over 300 lessons, starting from your very first word.</p>
+        <div id="get">
+          <a class="btn" data-cta href="#">Tell me when it's out</a>
+          <p class="cta-note" data-cta-note>Coming soon to the App Store for iPhone.</p>
+        </div>
+        <div class="hero-demo">
+          <ol class="switcher phases" data-switch="phases">
+            <li><button class="switch" data-value="learn" aria-pressed="false"><span class="switch-glyph">1</span><span class="switch-title" data-i18n="phase.learn">Learn</span><span class="switch-sub" data-i18n="phase.learn.sub">Meet the words and the pattern</span></button></li>
+            <li><button class="switch" data-value="practice" aria-pressed="false"><span class="switch-glyph">2</span><span class="switch-title" data-i18n="phase.practice">Practice</span><span class="switch-sub" data-i18n="phase.practice.sub">Hear, say and trace, with hints</span></button></li>
+            <li><button class="switch" data-value="test" aria-pressed="false"><span class="switch-glyph">3</span><span class="switch-title" data-i18n="phase.test">Test</span><span class="switch-sub" data-i18n="phase.test.sub">No hints: pinyin, writing, sentences</span></button></li>
+          </ol>
+          <p class="hero-try" data-i18n="hero.try">This is Lesson 2, running right here. Tap Start.</p>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="phone" id="phone-lesson" role="region" aria-label="Interactive lesson demo">
+          <div class="phone-screen"><noscript><p class="phone-noscript">Turn on JavaScript to try a lesson here.</p></noscript></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Course: flashcards + Study Center ─────────────────────── -->
+  <section class="section" id="course" aria-labelledby="course-title">
+    <div class="wrap course-grid">
+      <div class="showcase-stage">
+        <div class="phone" id="phone-cards" role="region" aria-label="Interactive flashcard demo">
+          <div class="phone-screen"></div>
+        </div>
+      </div>
+      <div class="course-side">
+        <div class="section-head">
+          <h2 id="course-title" data-i18n="course.title">Swipe what you know</h2>
+          <p class="lede" data-i18n="course.lede">Right if you know it, left if you don't. Tap a card to flip it for examples.</p>
+          <p class="showcase-note" data-i18n="course.try">Drag the card, or use the buttons.</p>
+        </div>
+        <h3 data-i18n="center.title">Study Center</h3>
+        <p data-i18n="center.lede">Look things up the moment a lesson makes you wonder. Tap a tile.</p>
+        <div class="study-tiles">
+          <button class="tile" aria-pressed="false"><span class="tile-inner"><span class="tile-face"><span class="tile-glyph">ā</span><span class="tile-label" data-i18n="center.pinyin">Pinyin</span></span><span class="tile-face tile-face--back"><span class="tile-sample" data-i18n-html="center.pinyin.back">mā má mǎ mà<small>four tones</small></span></span></span></button>
+          <button class="tile" aria-pressed="false"><span class="tile-inner"><span class="tile-face"><span class="tile-glyph">丿</span><span class="tile-label" data-i18n="center.strokes">Strokes</span></span><span class="tile-face tile-face--back"><span class="tile-sample" data-i18n-html="center.strokes.back">一 丨 丿 丶<small>stroke basics</small></span></span></span></button>
+          <button class="tile" aria-pressed="false"><span class="tile-inner"><span class="tile-face"><span class="tile-glyph">氵</span><span class="tile-label" data-i18n="center.radicals">Radicals</span></span><span class="tile-face tile-face--back"><span class="tile-sample" data-i18n-html="center.radicals.back">河 海 洗<small>氵 means water</small></span></span></span></button>
+          <button class="tile" aria-pressed="false"><span class="tile-inner"><span class="tile-face"><span class="tile-glyph">行</span><span class="tile-label" data-i18n="center.polyphones">Polyphones</span></span><span class="tile-face tile-face--back"><span class="tile-sample" data-i18n-html="center.polyphones.back">行 xíng · háng<small>one character, two readings</small></span></span></span></button>
+          <button class="tile" aria-pressed="false"><span class="tile-inner"><span class="tile-face"><span class="tile-glyph">购</span><span class="tile-label" data-i18n="center.themes">Theme packs</span></span><span class="tile-face tile-face--back"><span class="tile-sample" data-i18n-html="center.themes.back">购物 饮食 出行<small>shopping, food, travel</small></span></span></span></button>
+          <button class="tile" aria-pressed="false"><span class="tile-inner"><span class="tile-face"><span class="tile-glyph">了</span><span class="tile-label" data-i18n="center.function">Function words</span></span><span class="tile-face tile-face--back"><span class="tile-sample" data-i18n-html="center.function.back">了 吗 呢<small>the small words that matter</small></span></span></span></button>
+          <button class="tile" aria-pressed="false"><span class="tile-inner"><span class="tile-face"><span class="tile-glyph">休</span><span class="tile-label" data-i18n="center.origins">Origins</span></span><span class="tile-face tile-face--back"><span class="tile-sample" data-i18n-html="center.origins.back">休 = 亻+ 木<small>a person resting by a tree</small></span></span></span></button>
+          <button class="tile" aria-pressed="false"><span class="tile-inner"><span class="tile-face"><span class="tile-glyph">把</span><span class="tile-label" data-i18n="center.grammar">Grammar</span></span><span class="tile-face tile-face--back"><span class="tile-sample" data-i18n-html="center.grammar.back">把 · 被<small>patterns, explained</small></span></span></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Games ──────────────────────────────────────────────────── -->
+  <section class="section" id="games" aria-labelledby="games-title">
+    <div class="wrap showcase">
+      <div>
+        <div class="section-head">
+          <h2 id="games-title" data-i18n="games.title">Play with the words you've learned</h2>
+          <p class="lede" data-i18n="games.lede">Four games built from your own vocabulary. They get harder as you do.</p>
+        </div>
+        <ul class="switcher switcher--scroll" data-switch="games">
+          <li><button class="switch" data-value="match" aria-pressed="true"><span class="switch-glyph">配</span><span class="switch-title" data-i18n="game.match">Match Master</span><span class="switch-sub" data-i18n="game.match.sub">Pair Chinese with English</span></button></li>
+          <li><button class="switch" data-value="crossword" aria-pressed="false"><span class="switch-glyph">填</span><span class="switch-title" data-i18n="game.crossword">Crossword Puzzle</span><span class="switch-sub" data-i18n="game.crossword.sub">Fill in Chinese from the clues</span></button></li>
+          <li><button class="switch" data-value="rain" aria-pressed="false"><span class="switch-glyph">雨</span><span class="switch-title" data-i18n="game.rain">Character Rain</span><span class="switch-sub" data-i18n="game.rain.sub">Catch the right word before it lands</span></button></li>
+          <li><button class="switch" data-value="hunt" aria-pressed="false"><span class="switch-glyph">找</span><span class="switch-title" data-i18n="game.hunt">Word Hunt</span><span class="switch-sub" data-i18n="game.hunt.sub">Find words hidden in the grid</span></button></li>
+        </ul>
+      </div>
+      <div class="showcase-stage">
+        <div class="phone" id="phone-games" role="region" aria-label="Interactive games demo"><div class="phone-screen"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Search ─────────────────────────────────────────────────── -->
+  <section class="section" id="search" aria-labelledby="search-title">
+    <div class="wrap showcase showcase--flip">
+      <div>
+        <div class="section-head">
+          <h2 id="search-title" data-i18n="search.title">A dictionary that goes deeper</h2>
+          <p class="lede" data-i18n="search.lede">Works offline. Switch between simplified and traditional with one tap.</p>
+        </div>
+        <ul class="switcher switcher--scroll" data-switch="search">
+          <li><button class="switch" data-value="type" aria-pressed="true"><span class="switch-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/></svg></span><span class="switch-title" data-i18n="search.type">Type</span><span class="switch-sub" data-i18n="search.type.sub">Pinyin, characters or English</span></button></li>
+          <li><button class="switch" data-value="voice" aria-pressed="false"><span class="switch-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span class="switch-title" data-i18n="search.voice">Speak</span><span class="switch-sub" data-i18n="search.voice.sub">Say it, see it</span></button></li>
+          <li><button class="switch" data-value="camera" aria-pressed="false"><span class="switch-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span><span class="switch-title" data-i18n="search.camera">Camera</span><span class="switch-sub" data-i18n="search.camera.sub">Point at a menu or a sign</span></button></li>
+          <li><button class="switch" data-value="ai" aria-pressed="false"><span class="switch-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9 19.5 11 13.8 13 12 18.5 10.2 13 4.5 11 10.2 9z"/></svg></span><span class="switch-title" data-i18n="search.ai">AI deep dive</span><span class="switch-sub" data-i18n="search.ai.sub">Memory tips, look-alikes, dialogues</span></button></li>
+        </ul>
+      </div>
+      <div class="showcase-stage">
+        <div class="phone" id="phone-search" role="region" aria-label="Interactive dictionary demo"><div class="phone-screen"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Dashboard ──────────────────────────────────────────────── -->
+  <section class="section" id="progress" aria-labelledby="dash-title">
+    <div class="wrap showcase">
+      <div>
+        <div class="section-head">
+          <h2 id="dash-title" data-i18n="dash.title">Always know what's next</h2>
+          <p class="lede" data-i18n="dash.lede">Your next lesson, today's goals, reviews and mistakes on one screen.</p>
+        </div>
+        <ul class="switcher switcher--scroll" data-switch="dash">
+          <li><button class="switch" data-value="continue" aria-pressed="false"><span class="switch-glyph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="switch-title" data-i18n="dash.continue">Continue</span><span class="switch-sub" data-i18n="dash.continue.sub">Pick up exactly where you stopped</span></button></li>
+          <li><button class="switch" data-value="goals" aria-pressed="false"><span class="switch-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><span class="switch-title" data-i18n="dash.goals">Goals</span><span class="switch-sub" data-i18n="dash.goals.sub">Set a daily target, watch it fill</span></button></li>
+          <li><button class="switch" data-value="review" aria-pressed="false"><span class="switch-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4.5V11h-6.5"/></svg></span><span class="switch-title" data-i18n="dash.review">Review</span><span class="switch-sub" data-i18n="dash.review.sub">Timed to the forgetting curve</span></button></li>
+          <li><button class="switch" data-value="mistakes" aria-pressed="false"><span class="switch-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="switch-title" data-i18n="dash.mistakes">Mistakes</span><span class="switch-sub" data-i18n="dash.mistakes.sub">Every wrong answer, gathered to fix</span></button></li>
+        </ul>
+      </div>
+      <div class="showcase-stage">
+        <div class="phone" id="phone-dash" role="region" aria-label="Today dashboard demo"><div class="phone-screen"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ────────────────────────────────────────────────────── -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-title" data-i18n="faq.title">Questions</h2></div>
+      <div class="faq">
+        <details><summary data-i18n="faq.free.q">Is Humble free?</summary><p data-i18n="faq.free.a">Yes, to start. The beta is free. After launch, the dictionary, the pinyin guide and the opening lessons stay free, and a subscription unlocks the rest.</p></details>
+        <details><summary data-i18n="faq.account.q">Do I need an account?</summary><p data-i18n-html="faq.account.a">No. Open the app and start learning. A free account saves your progress and syncs it across devices. More on the <a href="support.html">support page</a>.</p></details>
+        <details><summary data-i18n="faq.android.q">Is there an Android or web version?</summary><p data-i18n-html="faq.android.a">Not yet. Humble is iPhone-only for now. <a data-android href="#">Email us</a> and we'll let you know when that changes.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Closing ────────────────────────────────────────────────── -->
+  <section class="section closing" aria-labelledby="closing-title">
+    <div class="wrap">
+      <img class="app-icon" src="assets/img/app-icon.png" alt="Humble app icon" width="88" height="88">
+      <h2 id="closing-title" data-i18n="closing.title">Your first sentence is one lesson away.</h2>
+      <a class="btn" data-cta href="#">Tell me when it's out</a>
+      <p class="cta-note" data-cta-note>Coming soon to the App Store for iPhone.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-links" aria-label="Footer">
+      <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+      <a href="terms-of-service.html" data-i18n="footer.terms">Terms of Use</a>
+      <a href="support.html" data-i18n="footer.support">Support</a>
+      <a href="mailto:humble.learnchinese@gmail.com">humble.learnchinese@gmail.com</a>
+    </nav>
+    <p class="credits" data-i18n-html="footer.credits">Stroke animations use <a href="https://hanziwriter.org">Hanzi Writer</a> with data from Make Me a Hanzi (<a href="assets/data/hanzi/ARPHICPL.TXT">Arphic Public License</a>).</p>
+    <p class="credits">© 2026 Humble</p>
+  </div>
+</footer>
+
+</body>
+</html>

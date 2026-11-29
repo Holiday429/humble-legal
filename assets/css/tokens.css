@@ -1,0 +1,85 @@
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — mirrored from the iOS app
+   (Humble/UI/NeumorphismStyle.swift, Humble/UI/AppColors.swift)
+   Change a colour here and in the app together.
+   ───────────────────────────────────────────────────────────── */
+
+@font-face { font-family: "Zilla Slab"; src: url("../fonts/zilla-slab-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Zilla Slab"; src: url("../fonts/zilla-slab-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/nunito-var.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+/* Only the characters used in the Chinese page headings — regenerate with
+   scripts/subset-hanzi.sh after changing headings in js/i18n/zh.js. */
+@font-face { font-family: "Humble Hanzi"; src: url("../fonts/hanzi-subset.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Neumorphism surface (light) */
+  --surface: #ECE9E2;
+  --surface-pressed: #DEDAD2;
+  --well: #D5D1C8;
+  --lit: #F7F5F0;
+  --lit-tail: rgba(247, 245, 240, 0.85);
+  --shade: rgba(154, 147, 138, 0.50);
+  --shade-tail: rgba(154, 147, 138, 0.28);
+
+  /* Text */
+  --ink: #2D1B0E;
+  --ink-2: #5D4A3A;
+  --ink-3: #6F5A42;
+  --ink-4: #9A8B78;
+
+  /* Brand */
+  --coffee: #6B3E20;
+  --coffee-soft: rgba(107, 62, 32, 0.12);
+  --on-coffee: #FFFFFF;
+
+  /* Tones (pinyin) and the status colours mapped onto them */
+  --t1: #397239; --t2: #99551E; --t3: #46688B; --t4: #765B92; --t0: #7A6E64;
+  --success: var(--t1);
+  --warning: var(--t2);
+  --info: var(--t3);
+  --accent: var(--t4);
+  --error: #93554C;
+
+  /* Elevation */
+  --raise: 6px 6px 16px var(--shade-tail), 3px 3px 5px var(--shade), -6px -6px 14px var(--lit-tail), -2px -2px 4px var(--lit);
+  --raise-sm: 3px 3px 8px var(--shade-tail), 2px 2px 3px var(--shade), -3px -3px 7px var(--lit-tail), -1px -1px 2px var(--lit);
+  --inset: inset 3px 3px 7px var(--shade), inset -3px -3px 7px var(--lit);
+  --inset-sm: inset 2px 2px 4px var(--shade), inset -2px -2px 4px var(--lit);
+
+  /* Type */
+  --font-display: "Zilla Slab", "Humble Hanzi", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-text: "Nunito", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-app: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  --font-hanzi: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --font-pinyin-serif: ui-serif, "New York", Georgia, serif;
+
+  /* Layout */
+  --page: 1180px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --measure: 32rem;
+
+  /* Motion — AppAnimation.swift */
+  --ease-spring: cubic-bezier(.34, 1.32, .64, 1);   /* emphasis: spring 0.6 / 0.7 */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1E1D1A;
+    --surface-pressed: #2C2B27;
+    --well: #131210;
+    --lit: rgba(255, 255, 255, 0.055);
+    --lit-tail: rgba(255, 255, 255, 0.035);
+    --shade: rgba(0, 0, 0, 0.50);
+    --shade-tail: rgba(0, 0, 0, 0.32);
+    --ink: #F0EBE3;
+    --ink-2: #C4B8A8;
+    --ink-3: #9A8B78;
+    --ink-4: #6F6457;
+    --coffee: #B48C5A;
+    --coffee-soft: rgba(180, 140, 90, 0.15);
+    --on-coffee: #1A1512;
+    --t1: #78B478; --t2: #DCA064; --t3: #78A0C8; --t4: #AA8CC8; --t0: #A0968C;
+    --error: #CD877D;
+  }
+}

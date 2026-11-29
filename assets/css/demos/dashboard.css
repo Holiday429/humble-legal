@@ -1,0 +1,53 @@
+/* Today dashboard demo — TodayView, TodayContinueRing, TodayGoalsCard,
+   TodayWeekCard and the memory tiles. */
+
+.td { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: calc(20 * var(--u)); }
+.td::-webkit-scrollbar { display: none; }
+.td-head { display: flex; align-items: center; justify-content: space-between; padding-right: calc(20 * var(--u)); }
+.td-streak { display: inline-flex; align-items: center; gap: calc(5 * var(--u)); padding: calc(7 * var(--u)) calc(12 * var(--u)); border-radius: 99px; box-shadow: var(--n-raise-sm); font-size: calc(14 * var(--u)); font-weight: 800; color: var(--warning); }
+.td-streak svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.td-stack { display: grid; gap: calc(14 * var(--u)); padding: calc(4 * var(--u)) calc(20 * var(--u)); }
+.td-block { transition: opacity .3s ease, filter .3s ease, transform .3s var(--ease-out); }
+.td.spot .td-block:not(.lit) { opacity: .28; filter: saturate(.6); }
+.td.spot .td-block.lit { transform: scale(1.02); }
+
+.td-continue { display: grid; grid-template-columns: auto 1fr; gap: calc(16 * var(--u)); align-items: center; padding: calc(16 * var(--u)); }
+.td-ring { position: relative; width: calc(92 * var(--u)); height: calc(92 * var(--u)); }
+.td-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.td-ring circle { fill: none; stroke-width: 7; stroke-linecap: round; }
+.td-ring .track { stroke: var(--surface-pressed); }
+.td-ring .fill { stroke: var(--coffee); stroke-dasharray: 251.3; stroke-dashoffset: 251.3; transition: stroke-dashoffset .6s ease-out; }
+.td-ring-label { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; line-height: 1.1; }
+.td-ring-label b { display: block; font-size: calc(22 * var(--u)); }
+.td-ring-label span { font-size: calc(10.5 * var(--u)); color: var(--ink-3); font-weight: 700; }
+.td-next small { font-size: calc(12 * var(--u)); font-weight: 800; color: var(--ink-3); }
+.td-next p { font-size: calc(18 * var(--u)); font-weight: 800; line-height: 1.2; margin: calc(2 * var(--u)) 0 calc(10 * var(--u)); }
+.app .td-next .app-btn { height: calc(38 * var(--u)); font-size: calc(14 * var(--u)); padding: 0 calc(16 * var(--u)); width: fit-content; }
+
+.td-card { padding: calc(16 * var(--u)); }
+.td-card-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: calc(12 * var(--u)); }
+.td-card-title b { font-size: calc(16 * var(--u)); }
+.td-card-title span { font-size: calc(12 * var(--u)); font-weight: 700; color: var(--ink-3); }
+.td-goal + .td-goal { margin-top: calc(12 * var(--u)); }
+.td-goal-row { display: flex; justify-content: space-between; font-size: calc(13 * var(--u)); font-weight: 700; margin-bottom: calc(6 * var(--u)); }
+.td-goal-row span:last-child { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.td-goal-bar { height: calc(10 * var(--u)); border-radius: 99px; box-shadow: var(--n-inset); overflow: hidden; }
+.td-goal-bar i { display: block; height: 100%; width: 0; border-radius: inherit; transition: width .7s var(--ease-out); }
+
+.td-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: calc(8 * var(--u)); align-items: end; height: calc(86 * var(--u)); }
+.td-day { display: grid; gap: calc(5 * var(--u)); justify-items: center; height: 100%; grid-template-rows: 1fr auto; }
+.td-day-bar { width: calc(14 * var(--u)); align-self: end; height: 0; border-radius: 99px; background: color-mix(in srgb, var(--coffee) 45%, transparent); transition: height .6s var(--ease-out); }
+.td-day.today .td-day-bar { background: var(--coffee); }
+.td-day span { font-size: calc(11 * var(--u)); font-weight: 700; color: var(--ink-3); }
+.td-day.today span { color: var(--coffee); }
+
+.td-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--u)); }
+.td-tile { padding: calc(14 * var(--u)); display: grid; align-content: start; gap: calc(4 * var(--u)); text-align: left; border-radius: calc(20 * var(--u)) !important; }
+.td-tile b { font-size: calc(26 * var(--u)); font-variant-numeric: tabular-nums; }
+.td-tile strong { font-size: calc(14 * var(--u)); }
+.td-tile span { font-size: calc(11.5 * var(--u)); color: var(--ink-3); font-weight: 700; line-height: 1.3; }
+.td-tile.review b { color: var(--info); }
+.td-tile.mistakes b { color: var(--error); }
+.td-forget { height: calc(30 * var(--u)); margin-top: calc(4 * var(--u)); }
+.td-forget path { fill: none; stroke: var(--info); stroke-width: 2; stroke-linecap: round; }
+.td-forget .dot { fill: var(--info); }

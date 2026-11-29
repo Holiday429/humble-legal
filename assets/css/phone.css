@@ -1,0 +1,150 @@
+/* ─────────────────────────────────────────────────────────────
+   The phone and the in-app UI kit used by every demo.
+
+   Everything inside .app is measured in --u: one iOS point on a
+   375-pt-wide iPhone, scaled to whatever size the phone is drawn.
+   Write `calc(16 * var(--u))` where the Swift code says 16.
+   ───────────────────────────────────────────────────────────── */
+
+.phone {
+  --phone-w: clamp(268px, 80vw, 336px);
+  position: relative;
+  width: var(--phone-w);
+  padding: calc(var(--phone-w) * 0.032);
+  border-radius: calc(var(--phone-w) * 0.165);
+  background: linear-gradient(145deg, #2A2622, #14120F);
+  box-shadow:
+    18px 22px 44px var(--shade-tail), 6px 8px 14px var(--shade),
+    -12px -12px 30px var(--lit-tail),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.08);
+  flex: none;
+}
+.phone-screen {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 375 / 812;
+  border-radius: calc(var(--phone-w) * 0.135);
+  overflow: hidden;
+  background: var(--surface);
+  isolation: isolate;
+}
+
+.app {
+  --u: calc(100cqw / 375);
+  --n-raise: calc(5 * var(--u)) calc(5 * var(--u)) calc(12 * var(--u)) var(--shade), calc(-5 * var(--u)) calc(-5 * var(--u)) calc(12 * var(--u)) var(--lit);
+  --n-raise-sm: calc(3 * var(--u)) calc(3 * var(--u)) calc(7 * var(--u)) var(--shade), calc(-3 * var(--u)) calc(-3 * var(--u)) calc(7 * var(--u)) var(--lit);
+  --n-inset: inset calc(3 * var(--u)) calc(3 * var(--u)) calc(6 * var(--u)) var(--shade), inset calc(-3 * var(--u)) calc(-3 * var(--u)) calc(6 * var(--u)) var(--lit);
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  font-family: var(--font-app);
+  font-size: calc(15 * var(--u));
+  line-height: 1.35;
+  color: var(--ink);
+  user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.app button { border: 0; background: none; padding: 0; cursor: pointer; font-family: inherit; color: inherit; }
+.app .hz { font-family: var(--font-hanzi); font-weight: 500; }
+
+/* Status bar + Dynamic Island */
+.app-status {
+  flex: none; height: calc(54 * var(--u));
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(4 * var(--u)) calc(30 * var(--u)) 0;
+  font-size: calc(16 * var(--u)); font-weight: 700;
+}
+.app-status::after {
+  content: ""; position: absolute; top: calc(11 * var(--u)); left: 50%; transform: translateX(-50%);
+  width: calc(122 * var(--u)); height: calc(35 * var(--u)); border-radius: calc(18 * var(--u)); background: #000;
+}
+.app-status-icons { display: flex; gap: calc(6 * var(--u)); align-items: center; }
+.app-status-icons svg { width: calc(18 * var(--u)); height: calc(12 * var(--u)); }
+
+.app-body { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.app-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.app-scroll::-webkit-scrollbar { display: none; }
+.app-pad { padding: 0 calc(20 * var(--u)); }
+
+/* Tab bar */
+.app-tabbar {
+  flex: none; display: flex; justify-content: space-around; align-items: flex-start;
+  height: calc(82 * var(--u)); padding-top: calc(9 * var(--u));
+  border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.app-tabbar[hidden] { display: none; }
+.app-tab { display: flex; flex-direction: column; align-items: center; gap: calc(3 * var(--u)); color: var(--ink-4); font-size: calc(10.5 * var(--u)); font-weight: 600; }
+.app-tab svg { width: calc(25 * var(--u)); height: calc(25 * var(--u)); }
+.app-tab.is-active { color: var(--coffee); }
+.app-home-indicator { position: absolute; bottom: calc(8 * var(--u)); left: 50%; transform: translateX(-50%); width: calc(134 * var(--u)); height: calc(5 * var(--u)); border-radius: 3px; background: var(--ink); opacity: .85; z-index: 50; }
+
+/* Nav bar */
+.app-nav { flex: none; display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(48 * var(--u)); padding: 0 calc(16 * var(--u)); }
+.app-nav-title { flex: 1; font-size: calc(17 * var(--u)); font-weight: 700; text-align: center; }
+.app-nav-btn { width: calc(36 * var(--u)); height: calc(36 * var(--u)); border-radius: 50%; display: grid; place-items: center; background: var(--surface) !important; box-shadow: var(--n-raise-sm); color: var(--ink-2) !important; }
+.app-nav-btn svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.app-large-title { font-size: calc(32 * var(--u)); font-weight: 800; letter-spacing: -0.01em; padding: calc(4 * var(--u)) calc(20 * var(--u)) calc(10 * var(--u)); }
+
+/* Surfaces */
+.neu { background: var(--surface); box-shadow: var(--n-raise); border-radius: calc(20 * var(--u)); }
+.neu-sm { background: var(--surface); box-shadow: var(--n-raise-sm); border-radius: calc(14 * var(--u)); }
+.neu-in { background: var(--surface); box-shadow: var(--n-inset); border-radius: calc(14 * var(--u)); }
+
+/* Buttons */
+.app .app-btn {
+  display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--u));
+  height: calc(52 * var(--u)); padding: 0 calc(24 * var(--u));
+  border-radius: calc(26 * var(--u));
+  font-size: calc(17 * var(--u)); font-weight: 700;
+  background: var(--coffee) !important; color: var(--on-coffee) !important;
+  box-shadow: var(--n-raise-sm);
+  transition: transform .12s ease;
+}
+.app .app-btn:active { transform: scale(.97); }
+.app .app-btn[disabled] { opacity: .4; cursor: default; }
+.app-btn--quiet { background: var(--surface) !important; color: var(--coffee) !important; }
+.app-btn--block { width: 100%; }
+.app-link { font-size: calc(15 * var(--u)); font-weight: 700; color: var(--ink-3) !important; padding: calc(8 * var(--u)) !important; }
+
+.app-label { font-size: calc(13 * var(--u)); font-weight: 700; color: var(--ink-3); letter-spacing: .01em; }
+.app-chip { display: inline-flex; align-items: center; gap: calc(5 * var(--u)); padding: calc(6 * var(--u)) calc(12 * var(--u)); border-radius: 999px; font-size: calc(13 * var(--u)); font-weight: 700; color: var(--ink-2); box-shadow: var(--n-inset); }
+
+/* Pinyin tone colours */
+.tone-1 { color: var(--t1); } .tone-2 { color: var(--t2); } .tone-3 { color: var(--t3); } .tone-4 { color: var(--t4); } .tone-0, .tone-5 { color: var(--t0); }
+
+/* Screen transitions */
+.app-screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.app-screen.enter { animation: screen-in .38s var(--ease-out) both; }
+@keyframes screen-in { from { opacity: 0; transform: translateX(calc(24 * var(--u))); } to { opacity: 1; transform: none; } }
+.app-fade { animation: fade-in .3s ease both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.shake { animation: shake .32s ease; }
+@keyframes shake { 20%, 60% { transform: translateX(calc(-5 * var(--u))); } 40%, 80% { transform: translateX(calc(5 * var(--u))); } }
+
+/* Toast inside the phone */
+.app-toast {
+  position: absolute; left: 50%; top: calc(14 * var(--u)); transform: translateX(-50%);
+  padding: calc(8 * var(--u)) calc(16 * var(--u)); border-radius: 999px;
+  background: var(--ink); color: var(--surface); font-size: calc(13 * var(--u)); font-weight: 800;
+  animation: toast 1.2s ease both; z-index: 40; white-space: nowrap;
+}
+@keyframes toast { 0% { opacity: 0; transform: translate(-50%, -8px); } 15%, 75% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+
+/* Result overlay (games, decks) */
+.app-overlay {
+  position: absolute; inset: 0; z-index: 30;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(14 * var(--u));
+  padding: calc(28 * var(--u));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  text-align: center;
+  animation: fade-in .3s ease both;
+}
+.app-overlay h4 { margin: 0; font-size: calc(26 * var(--u)); font-weight: 800; }
+.app-overlay p { color: var(--ink-3); font-size: calc(15 * var(--u)); }
+.app-stats { display: flex; gap: calc(12 * var(--u)); margin: calc(6 * var(--u)) 0 calc(8 * var(--u)); }
+.app-stat { min-width: calc(80 * var(--u)); padding: calc(12 * var(--u)); }
+.app-stat b { display: block; font-size: calc(22 * var(--u)); }
+.app-stat span { font-size: calc(12 * var(--u)); color: var(--ink-3); font-weight: 700; }
+
+/* Static poster shown when JavaScript is off */
+.phone-noscript { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--ink-3); font-size: 15px; }
