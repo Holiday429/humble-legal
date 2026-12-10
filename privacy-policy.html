@@ -283,7 +283,7 @@
   <div class="masthead">
     <p class="eyebrow">Humble · 隐私政策 / Privacy Policy</p>
     <h1>How Humble handles your data</h1>
-    <p class="meta">Effective date: November 23, 2026 · Applies to the Humble iOS app (com.holiday.Humble)</p>
+    <p class="meta">Effective date: December 10, 2026 · Applies to the Humble iOS app (com.holiday.Humble)</p>
     <p class="lede">Humble is a Chinese-learning app built around spaced repetition. This page explains, plainly, what we collect, why, and how you can get it deleted — matched exactly to what the app actually does, not a generic template.</p>
   </div>
 
@@ -324,6 +324,16 @@
             <td><span class="tag">Yes</span></td>
           </tr>
           <tr>
+            <td>Device identifiers — a random installation ID for this app on this device (Firebase)</td>
+            <td>Telling devices apart so analytics and crash reports can be counted per device, without knowing who you are</td>
+            <td><span class="tag">No</span></td>
+          </tr>
+          <tr>
+            <td>General region — country or region inferred from your IP address (Google Analytics for Firebase)</td>
+            <td>Seeing, in aggregate, which countries Humble is used in. We do not collect your precise location and never ask for location permission</td>
+            <td><span class="tag">No</span></td>
+          </tr>
+          <tr>
             <td>Study history — cards reviewed, ratings, timestamps, which lessons you have finished, where your course starts, the words on your study list, streaks, XP</td>
             <td>The spaced-repetition system needs this to schedule your reviews and show your progress</td>
             <td><span class="tag">Yes</span></td>
@@ -346,17 +356,22 @@
           <tr>
             <td>A short, fixed list of usage events (Google Analytics for Firebase) — finishing an onboarding step, a study session starting and ending, finishing or abandoning a lesson, a review session finishing, a new word being introduced, playing a game, making an AI lookup. Not every screen you open, and never the content of what you studied or searched for</td>
             <td>Understanding which parts of the app are used, so development effort goes to the right places. You can switch this off: <strong>Settings → Data Analytics</strong></td>
-            <td><span class="tag">Yes</span></td>
+            <td><span class="tag">No</span></td>
           </tr>
           <tr>
             <td>Crash and error reports — the state of the app when it crashed, device model, iOS version (Firebase Crashlytics)</td>
             <td>Finding and fixing crashes. These reports carry no study content and no profile details</td>
+            <td><span class="tag">No</span></td>
+          </tr>
+          <tr>
+            <td>Purchase history — which subscription you have, when it started, renews, or ends (RevenueCat)</td>
+            <td>Checking whether Humble Pro is active and showing the right features, and understanding overall subscription numbers</td>
             <td><span class="tag">Yes</span></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p>We do not collect advertising identifiers, location, contacts, or health data. We do not sell your data, and we do not run advertising. None of the above is used to track you across other companies' apps or websites.</p>
+    <p>We do not collect advertising identifiers, your precise location, contacts, or health data, and we never ask for location permission. Analytics may infer a general region (country or region) from your IP address, as listed above. We do not sell your data, and we do not run advertising. None of the above is used to track you across other companies' apps or websites.</p>
   </section>
 
   <section id="signin">
@@ -406,6 +421,8 @@
           <tr><td>Firebase Cloud Functions</td><td>Proxying AI requests and handling account deletion</td></tr>
           <tr><td>Google Analytics for Firebase</td><td>Usage events, so we can see which features get used. Switchable off in Settings → Data Analytics</td></tr>
           <tr><td>Firebase Crashlytics</td><td>Crash reports</td></tr>
+          <tr><td>Firebase Performance Monitoring</td><td>Measuring app start-up time and network performance so slowdowns can be fixed</td></tr>
+          <tr><td>RevenueCat</td><td>Validating App Store receipts and managing Humble Pro subscriptions. Receives your account ID and purchase history; no payment details</td></tr>
           <tr><td>DeepSeek</td><td>The AI model behind dictionary explanations and example sentences. Receives the word being looked up; servers in mainland China</td></tr>
           <tr><td>Sign in with Apple</td><td>Optional sign-in method</td></tr>
           <tr><td>Google Sign-In</td><td>Optional sign-in method</td></tr>
@@ -425,7 +442,8 @@
       <li><strong>In Firestore (our cloud database)</strong> — a synced copy of the same progress, scoped so that only you can read or write it. This is what lets your progress follow you to a new device.</li>
       <li><strong>In Firebase Storage</strong> — your profile picture, if you add one. It is used to show you your own profile; Humble does not show it to other learners.</li>
       <li><strong>In our AI usage records</strong> — the per-day count of your AI lookups and the words they were for, kept under your account id so the daily allowance can be enforced.</li>
-      <li><strong>In Google's analytics and crash-reporting systems</strong> — usage events and crash reports, held under Google's own retention schedule rather than ours. Analytics stops the moment you switch off <strong>Settings → Data Analytics</strong>.</li>
+      <li><strong>In Google's analytics, crash-reporting, and performance systems</strong> — usage events, crash reports, and performance measurements, held under Google's own retention schedule rather than ours. Analytics stops the moment you switch off <strong>Settings → Data Analytics</strong>.</li>
+      <li><strong>In RevenueCat's subscription system</strong> — your account ID and purchase history, so Humble Pro status can be checked across your devices.</li>
     </ul>
   </section>
 
@@ -436,7 +454,7 @@
       <strong>Deleting your account removes your data, not just your login.</strong> We delete your account document and every subcollection under it — review history, session logs, study statistics, and card schedules — from our cloud database, delete your AI usage records and the words they held, delete your profile picture from cloud storage, then delete the sign-in credential itself. Every step happens immediately; there is no 30-day grace period or backup we hold onto afterward.
     </div>
     <p>If your session has been inactive for a while, iOS may ask you to sign in again before the deletion can complete — this is a security check from Apple/Google/Facebook, not an attempt to slow you down.</p>
-    <p>Two things are worth being straight about. Analytics and crash reports already sent to Google are held in Google's systems, not ours, and expire on Google's schedule — we cannot reach in and delete an individual account's events. And the shared AI answer cache keeps answers, which belong to no account and identify nobody, so there is nothing of yours in it to remove.</p>
+    <p>Two things are worth being straight about. Analytics, crash reports, and performance measurements already sent to Google are held in Google's systems, not ours, and expire on Google's schedule — we cannot reach in and delete an individual account's events. And the shared AI answer cache keeps answers, which belong to no account and identify nobody, so there is nothing of yours in it to remove.</p>
   </section>
 
   <section id="rights">
