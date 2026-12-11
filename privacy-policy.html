@@ -334,8 +334,13 @@
             <td><span class="tag">No</span></td>
           </tr>
           <tr>
-            <td>Study history — cards reviewed, ratings, timestamps, which lessons you have finished, where your course starts, the words on your study list, streaks, XP</td>
-            <td>The spaced-repetition system needs this to schedule your reviews and show your progress</td>
+            <td>Study history — the state of each card you have studied (when you last reviewed it, when it is next due), which lessons you have finished, where your course starts, the words on your study list and your favourites, the days you studied, streaks and streak make-up days, XP, the badges you have earned, your unit-test results with the questions you were asked, and your best scores in the games. Earlier versions of the app also stored each individual review (card, rating, time); those older records stay until you delete your account</td>
+            <td>The spaced-repetition system needs this to schedule your reviews, and it is what lets your progress, streak, badges and favourites follow you to a new device</td>
+            <td><span class="tag">Yes</span></td>
+          </tr>
+          <tr>
+            <td>Your preferences — speech speed, flashcard options, daily lesson and word targets, whether AI explanations load automatically, and whether usage analytics is on. Not stored: appearance, haptics, study-reminder settings and the app's display language, which stay on each phone</td>
+            <td>So a new phone starts the way you set up your last one. This includes the analytics switch, so a phone you sign in on does not report usage you had turned off</td>
             <td><span class="tag">Yes</span></td>
           </tr>
           <tr>
@@ -451,7 +456,7 @@
     <h2><span class="num">07</span> Retention & deletion</h2>
     <p>You can delete your account at any time from <strong>Settings → Delete Account</strong> inside the app. When you do:</p>
     <div class="callout">
-      <strong>Deleting your account removes your data, not just your login.</strong> We delete your account document and every subcollection under it — review history, session logs, study statistics, and card schedules — from our cloud database, delete your AI usage records and the words they held, delete your profile picture from cloud storage, then delete the sign-in credential itself. Every step happens immediately; there is no 30-day grace period or backup we hold onto afterward.
+      <strong>Deleting your account removes your data, not just your login.</strong> We delete your account document and every subcollection under it — card schedules, session logs, study statistics, favourites, badges, preferences, game scores, and any older review history — from our cloud database, delete your AI usage records and the words they held, delete your profile picture from cloud storage, then delete the sign-in credential itself. Every step happens immediately; there is no 30-day grace period or backup we hold onto afterward.
     </div>
     <p>If your session has been inactive for a while, iOS may ask you to sign in again before the deletion can complete — this is a security check from Apple/Google/Facebook, not an attempt to slow you down.</p>
     <p>Two things are worth being straight about. Analytics, crash reports, and performance measurements already sent to Google are held in Google's systems, not ours, and expire on Google's schedule — we cannot reach in and delete an individual account's events. And the shared AI answer cache keeps answers, which belong to no account and identify nobody, so there is nothing of yours in it to remove.</p>
